@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080B11"/>
+      <stop offset="50%" stop-color="#0F1420"/>
+      <stop offset="100%" stop-color="#090C14"/>
+    </linearGradient>
+    <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00D9FF"/>
+      <stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
+    <linearGradient id="orangeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF6B35"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#EC4899"/>
+    </linearGradient>
+    <filter id="glowCyan" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="glowOrange" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#1A2234" stroke-width="0.8" opacity="0.6"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="420" rx="16" fill="url(#bgGrad)"/>
+  <rect width="1200" height="420" rx="16" fill="url(#grid)"/>
+  <rect width="1200" height="420" rx="16" fill="none" stroke="#1E293B" stroke-width="2"/>
+
+  <!-- Outer Glow Highlights -->
+  <circle cx="180" cy="210" r="140" fill="#00D9FF" opacity="0.04" filter="url(#glowCyan)"/>
+  <circle cx="600" cy="210" r="180" fill="#FF6B35" opacity="0.04" filter="url(#glowOrange)"/>
+  <circle cx="1020" cy="210" r="140" fill="#8B5CF6" opacity="0.04" filter="url(#glowCyan)"/>
+
+  <!-- Left: Audio Input & Transmitter -->
+  <g transform="translate(60, 60)">
+    <rect width="260" height="300" rx="12" fill="#111726" stroke="#00D9FF" stroke-width="2"/>
+    <rect x="0" y="0" width="260" height="38" rx="12" fill="#00D9FF" fill-opacity="0.12"/>
+    <text x="130" y="24" fill="#00D9FF" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="14" font-weight="bold" text-anchor="middle" letter-spacing="1">AUDIO STREAM &amp; HOST</text>
+
+    <!-- Waveform Visualizer -->
+    <path d="M 25 100 Q 40 40 55 100 T 85 100 T 115 60 T 145 130 T 175 75 T 205 115 T 235 100" fill="none" stroke="#00D9FF" stroke-width="2.5" opacity="0.9"/>
+    
+    <text x="30" y="145" fill="#E2E8F0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="13" font-weight="600">Doorbell Acoustic Input</text>
+    <text x="30" y="168" fill="#94A3B8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="11">• 144 One-Second Audio Clips</text>
+    <text x="30" y="186" fill="#94A3B8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="11">• 6 Speech Classes (on/off/stop...)</text>
+    <text x="30" y="204" fill="#94A3B8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="11">• 6740 Hz Whine + 50 Hz Hum</text>
+
+    <!-- Transport Pipe Pill -->
+    <rect x="25" y="225" width="210" height="55" rx="8" fill="#0B101D" stroke="#334155" stroke-width="1.2"/>
+    <text x="35" y="245" fill="#38BDF8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="11" font-weight="bold">DUAL LINK PIPELINE</text>
+    <text x="35" y="265" fill="#CBD5E1" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="10">COM3 (UART) 921.6k / 2M Baud</text>
+    <text x="175" y="265" fill="#10B981" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="10" font-weight="bold">0 LOSS</text>
+  </g>
+
+  <!-- Flow Arrow Left -> Center -->
+  <g transform="translate(325, 200)">
+    <line x1="0" y1="10" x2="110" y2="10" stroke="#00D9FF" stroke-width="3" stroke-dasharray="6,4"/>
+    <polygon points="110,4 125,10 110,16" fill="#00D9FF"/>
+    <text x="60" y="-4" fill="#38BDF8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="10" font-weight="bold" text-anchor="middle">32 KB/s AUDIO</text>
+  </g>
+
+  <!-- Center: ESP32-S3 Microcontroller Architecture -->
+  <g transform="translate(455, 35)">
+    <rect width="290" height="350" rx="14" fill="#101625" stroke="#FF6B35" stroke-width="2.2" filter="url(#glowOrange)"/>
+    <rect x="0" y="0" width="290" height="42" rx="14" fill="#FF6B35" fill-opacity="0.15"/>
+    <text x="145" y="26" fill="#FF6B35" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="15" font-weight="bold" text-anchor="middle" letter-spacing="1">ESP32-S3-N16R8 CORE</text>
+
+    <!-- Sub-module 1: Anti-alias & Quant -->
+    <rect x="20" y="55" width="250" height="52" rx="8" fill="#161F33" stroke="#334155" stroke-width="1"/>
+    <text x="32" y="74" fill="#FDBA74" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="11" font-weight="bold">DSP Anti-Alias &amp; 16-bit Quant</text>
+    <text x="32" y="93" fill="#94A3B8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="10">16 kHz i16 · S=1.0 · 75.39 dB SQNR</text>
+
+    <!-- Sub-module 2: Radix-2 FFT Engine -->
+    <rect x="20" y="117" width="250" height="70" rx="8" fill="#1A1830" stroke="#8B5CF6" stroke-width="1.5"/>
+    <text x="32" y="137" fill="#C084FC" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="bold">Radix-2 FFT + 40-Mel Filterbank</text>
+    <text x="32" y="157" fill="#E2E8F0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="11" font-weight="bold">568.0 µs / frame <tspan fill="#10B981">(3,281x faster)</tspan></text>
+    <text x="32" y="174" fill="#A78BFA" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="10">Consumes only 2.8% of 20 ms frame budget</text>
+
+    <!-- Sub-module 3: Dual Storage -->
+    <rect x="20" y="197" width="250" height="66" rx="8" fill="#161F33" stroke="#334155" stroke-width="1"/>
+    <text x="32" y="217" fill="#FDBA74" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="11" font-weight="bold">Dual-Tier Storage Architecture</text>
+    <text x="32" y="235" fill="#94A3B8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="10">• 8 MB OPI PSRAM (Active 4.6 MB)</text>
+    <text x="32" y="251" fill="#94A3B8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="10">• 13.87 MB LittleFS Flash (Power Resilient)</text>
+
+    <!-- Chip footer badge -->
+    <rect x="20" y="275" width="250" height="52" rx="8" fill="#0C1322" stroke="#FF6B35" stroke-width="1" stroke-opacity="0.4"/>
+    <text x="145" y="296" fill="#F97316" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="11" font-weight="bold" text-anchor="middle">Power-Cut CRC32 Verified</text>
+    <text x="145" y="315" fill="#10B981" font-family="Courier,monospace" font-size="11" font-weight="bold" text-anchor="middle">MATCH: 0x4CABCF6D</text>
+  </g>
+
+  <!-- Flow Arrow Center -> Right -->
+  <g transform="translate(750, 200)">
+    <line x1="0" y1="10" x2="110" y2="10" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="6,4"/>
+    <polygon points="110,4 125,10 110,16" fill="#8B5CF6"/>
+    <text x="60" y="-4" fill="#C084FC" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="10" font-weight="bold" text-anchor="middle">9.05 KB/s FEATURES</text>
+  </g>
+
+  <!-- Right: Verification & Model -->
+  <g transform="translate(880, 60)">
+    <rect width="260" height="300" rx="12" fill="#111726" stroke="#8B5CF6" stroke-width="2"/>
+    <rect x="0" y="0" width="260" height="38" rx="12" fill="#8B5CF6" fill-opacity="0.15"/>
+    <text x="130" y="24" fill="#C084FC" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="14" font-weight="bold" text-anchor="middle" letter-spacing="1">DATASET &amp; EVALUATION</text>
+
+    <!-- Metric Cards -->
+    <rect x="25" y="55" width="210" height="54" rx="8" fill="#171A2E" stroke="#3730A3" stroke-width="1"/>
+    <text x="35" y="75" fill="#CBD5E1" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="10">Pure Labeled Dataset</text>
+    <text x="35" y="96" fill="#38BDF8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="14" font-weight="bold">7,056 Frames <tspan fill="#94A3B8" font-size="10">(1,176 / class)</tspan></text>
+
+    <rect x="25" y="119" width="210" height="54" rx="8" fill="#171A2E" stroke="#3730A3" stroke-width="1"/>
+    <text x="35" y="139" fill="#CBD5E1" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="10">Laptop vs Board Domain Shift</text>
+    <text x="35" y="160" fill="#10B981" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="14" font-weight="bold">0.0043 dB <tspan fill="#94A3B8" font-size="10">Mean Difference</tspan></text>
+
+    <rect x="25" y="183" width="210" height="54" rx="8" fill="#171A2E" stroke="#3730A3" stroke-width="1"/>
+    <text x="35" y="203" fill="#CBD5E1" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="10">Keyword Classifier Accuracy</text>
+    <text x="35" y="224" fill="#C084FC" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="14" font-weight="bold">77.1% <tspan fill="#10B981" font-size="10">(Exact Match w/ Laptop)</tspan></text>
+
+    <rect x="25" y="247" width="210" height="34" rx="6" fill="#0D1322" stroke="#22C55E" stroke-width="1" stroke-opacity="0.5"/>
+    <text x="130" y="269" fill="#4ADE80" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="11" font-weight="bold" text-anchor="middle">ZERO PACKET LOSS</text>
+  </g>
+</svg>
